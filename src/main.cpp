@@ -1,5 +1,6 @@
 #include <raylib.h>
 #include "Arena.h"
+#include "Player.h"
 
 #ifdef __EMSCRIPTEN__
     #include <emscripten.h>
@@ -15,13 +16,23 @@ namespace {
         320.0f, //inner radius
         Color{255, 228, 225, 255}, //inner color
     };
+
+    Player player= {
+        arena.center,
+        15.0f,
+        250.0f,
+        RED
+    };
 }
 
 void runFrame() {
+    updatePlayer(player, arena);
+
     BeginDrawing();
         ClearBackground(BLACK);
         DrawFPS(20, 20);
         drawArena(arena);
+        drawPlayer(player);
     EndDrawing();
 }
 
