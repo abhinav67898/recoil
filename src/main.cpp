@@ -1,4 +1,5 @@
 #include <raylib.h>
+#include "Arena.h"
 
 #ifdef __EMSCRIPTEN__
     #include <emscripten.h>
@@ -8,12 +9,19 @@ namespace {
     constexpr int WINDOW_WIDTH = 1280;
     constexpr int WINDOW_HEIGHT = 720;
     constexpr int TARGET_FPS = 60;  
+
+    Arena arena = {
+        {640, 360},
+        320.0f, //inner radius
+        Color{255, 228, 225, 255}, //inner color
+    };
 }
 
 void runFrame() {
     BeginDrawing();
-        ClearBackground(WHITE);
+        ClearBackground(BLACK);
         DrawFPS(20, 20);
+        drawArena(arena);
     EndDrawing();
 }
 
@@ -25,7 +33,6 @@ int main() {
         emscripten_set_main_loop(runFrame, 0, 1);
     #else
 
-    SetTargetFPS(TARGET_FPS);
     while(!WindowShouldClose()) {
         runFrame();
     }
