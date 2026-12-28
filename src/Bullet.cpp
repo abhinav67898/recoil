@@ -7,7 +7,7 @@
 #include "Bullet.h"
 #include "Arena.h"
 
-void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bullets, float dt) {
+void updateBullet(const Arena& arena, const Player& player, std::vector<Bullet>& bullets, float dt) {
     if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         Bullet bullet;
         bullet.position = player.position;
@@ -17,7 +17,7 @@ void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bulle
         bullet.velocity = velocity;
         bullets.push_back(bullet);
     }
-    for(int i = 0; i < bullets.size(); i++) {
+    for(std::size_t i = 0; i < bullets.size(); i++) {
         bullets[i].position += bullets[i].velocity * dt;
         if((Vector2Distance(arena.center, bullets[i].position)) > arena.innerRadius) {
             bullets[i].alive = false;
