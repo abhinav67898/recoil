@@ -10,5 +10,5 @@ struct Player {
     Color color;
 };
 
-void updatePlayer(Player& player, const Arena& arena);
+void updatePlayer(Player& player, const Arena& arena, float dt);
 void drawPlayer(const Player& player);

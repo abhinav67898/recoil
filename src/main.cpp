@@ -1,6 +1,9 @@
 #include <raylib.h>
+#include <array>
+#include <vector>
 #include "Arena.h"
 #include "Player.h"
+#include "Bullet.h"
 
 #ifdef __EMSCRIPTEN__
     #include <emscripten.h>
@@ -23,16 +26,23 @@ namespace {
         250.0f,
         RED
     };
+
+    std::vector<Bullet> bullets;
 }
 
 void runFrame() {
-    updatePlayer(player, arena);
+    float dt = GetFrameTime();
+    updatePlayer(player, arena, dt);
+    updateBullet(player, bullets, dt);
 
     BeginDrawing();
         ClearBackground(BLACK);
         DrawFPS(20, 20);
         drawArena(arena);
         drawPlayer(player);
+        for(int i = 0; i < bullets.size(); i++) {
+            drawBullet(bullets[i]);
+        }
     EndDrawing();
 }
 

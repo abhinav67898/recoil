@@ -3,9 +3,7 @@
 #include "Player.h"
 #include "Arena.h"
 
-void updatePlayer(Player& player, const Arena& arena) {
-    float dt = GetFrameTime();
-
+void updatePlayer(Player& player, const Arena& arena, float dt) {
     Vector2 direction = {0,0};
     if(IsKeyDown(KEY_W)) {
         direction += {0, -1};
