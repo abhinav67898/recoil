@@ -1,12 +1,13 @@
 #include <raylib.h>
 #include <array>
 #include <vector>
+#include <algorithm>
 #include <raymath.h>
 #include "Player.h"
 #include "Bullet.h"
+#include "Arena.h"
 
-void updateBullet(const Player& player, std::vector<Bullet>& bullets, float dt) {
-    
+void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bullets, float dt) {
     if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         Bullet bullet;
         bullet.position = player.position;
@@ -18,7 +19,11 @@ void updateBullet(const Player& player, std::vector<Bullet>& bullets, float dt) 
     }
     for(int i = 0; i < bullets.size(); i++) {
         bullets[i].position += bullets[i].velocity * dt;
+        if((Vector2Distance(arena.center, bullets[i].position)) > arena.innerRadius) {
+            bullets[i].alive = false;
+        }
     }
+    bullets.erase(std::remove_if(bullets.begin(), bullets.end(), [](const Bullet& b){return !b.alive;}), bullets.end());
 }
 
 void drawBullet(const Bullet& bullet) {

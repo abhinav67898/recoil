@@ -33,8 +33,7 @@ namespace {
 void runFrame() {
     float dt = GetFrameTime();
     updatePlayer(player, arena, dt);
-    updateBullet(player, bullets, dt);
-
+    updateBullet(arena, player, bullets, dt);
     BeginDrawing();
         ClearBackground(BLACK);
         DrawFPS(20, 20);
