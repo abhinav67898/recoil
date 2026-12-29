@@ -33,25 +33,43 @@ namespace {
     float spawnTimer = 0.0f;
     float clock = 0.0f;
     std::vector<Virus> viruses;
+
+    bool gameOver = false;
 }
 
 void runFrame() {
-    float dt = GetFrameTime();
-    updatePlayer(player, arena, dt);
-    updateBullet(arena, player, bullets, dt);
-    updateVirus(arena, player, viruses, dt, spawnTimer, clock);
-    handleBulletHits(viruses, bullets);
     BeginDrawing();
-        ClearBackground(BLACK);
-        DrawFPS(20, 20);
-        drawArena(arena);
-        drawPlayer(player);
-        for(int i = 0; i < bullets.size(); i++) {
-            drawBullet(bullets[i]);
+    ClearBackground(BLACK);
+    DrawFPS(20, 20);
+    drawArena(arena);
+    drawPlayer(player);
+    for(int i = 0; i < bullets.size(); i++) {
+        drawBullet(bullets[i]);
+    }
+    for(int i = 0; i < viruses.size(); i++) {
+        drawVirus(viruses[i]);
+    }
+    if(!gameOver) {
+        for(std::size_t i = 0; i < viruses.size(); i++) {
+            if(CheckCollisionCircles(player.position, player.radius, viruses[i].position, viruses[i].radius)) {
+                gameOver = true;
+            }
         }
-        for(int i = 0; i < viruses.size(); i++) {
-            drawVirus(viruses[i]);
+        float dt = GetFrameTime();
+        updatePlayer(player, arena, dt);
+        updateBullet(arena, player, bullets, dt);
+        updateVirus(arena, player, viruses, dt, spawnTimer, clock);
+        handleBulletHits(viruses, bullets);
+    } else {
+        if(IsKeyPressed(KEY_R)) {
+            gameOver = false;
+            bullets.clear();
+            viruses.clear();
+            player = {arena.center, 15.0f, 250.0f, RED};
+            clock = 0.0f;
+            spawnTimer = 0.0f;
         }
+    }
     EndDrawing();
 }
 
