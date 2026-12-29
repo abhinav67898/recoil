@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.25)
 
 project(
     Recoil
-    VERSION 0.1.0
+    VERSION 0.2.0
     LANGUAGES C CXX
 )
 set(CMAKE_CXX_STANDARD 17)
@@ -20,7 +20,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-add_executable(Recoil src/main.cpp)
+add_executable(Recoil src/main.cpp src/Arena.cpp src/Player.cpp src/Bullet.cpp src/Virus.cpp)
 target_link_libraries(Recoil PRIVATE raylib)
 target_include_directories(Recoil PRIVATE include/)
 if(EMSCRIPTEN) 
