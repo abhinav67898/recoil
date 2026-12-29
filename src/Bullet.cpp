@@ -7,7 +7,7 @@
 #include "Bullet.h"
 #include "Arena.h"
 
-void updateBullet(const Arena& arena, const Player& player, std::vector<Bullet>& bullets, float dt) {
+void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bullets, float dt) {
     if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         Bullet bullet;
         bullet.position = player.position;
@@ -16,6 +16,7 @@ void updateBullet(const Arena& arena, const Player& player, std::vector<Bullet>&
         bullet.alive = true;
         bullet.velocity = velocity;
         bullets.push_back(bullet);
+        player.recoilVelocity = Vector2Add(player.recoilVelocity, Vector2Scale(direction, -250.0f));
     }
     for(std::size_t i = 0; i < bullets.size(); i++) {
         bullets[i].position += bullets[i].velocity * dt;

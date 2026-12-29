@@ -26,6 +26,9 @@ void updatePlayer(Player& player, const Arena& arena, float dt) {
         Vector2 offset = (Vector2Normalize(Vector2Subtract(player.position, arena.center))) * (arena.innerRadius - player.radius);
         player.position = arena.center + offset;
     }
+
+    player.position = Vector2Add(player.position, player.recoilVelocity*dt);
+    player.recoilVelocity *= (1 - 6 * dt);
 }
 
 void drawPlayer(const Player& player) {
