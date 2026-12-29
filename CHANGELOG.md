@@ -1,0 +1,27 @@
+# CHANGELOG
+
+This Project Follows [Sematic Versioning](https://semver.org/);
+
+## [0.2.0 - First Playable Version] - 2026-12-29
+
+### Added:
+- Microscopic themed arena
+- White blood cells as main character 
+- WASD Movement and arena wall
+- Mouse Aimed Shooting
+- Recoil while shooting
+- Viruses spawning, two types: 
+    - 1. Normal
+    - 2. Small
+- Virus Seperation
+- Bullet destroys viruses on hitting
+- Game Over Algorithm
+
+### Fixes:
+- Linker Error Caused by a mismatch Bullet reference
+
+### Known Issues
+- NO HUD
+
+## [0.1.0 - Project Setup] - 2026-12-27
+- Project Setup with Cmake, raylib 6.2 and desktop build support
