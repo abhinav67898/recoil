@@ -2,7 +2,7 @@
 
 This Project Follows [Sematic Versioning](https://semver.org/);
 
-## [0.2.0 - First Playable Version] - 2026-12-29
+## [0.2.0 - First Playable Build] - 2026-12-29
 
 ### Added:
 - Microscopic themed arena
