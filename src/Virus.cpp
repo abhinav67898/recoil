@@ -51,6 +51,19 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
         Vector2 direction = Vector2Normalize(Vector2Subtract(player.position, viruses[i].position));
         viruses[i].position = Vector2Add(viruses[i].position, (direction * viruses[i].speed * dt));
     }
+    for(std::size_t i = 0; i < viruses.size(); i++) {
+        for(std::size_t j = i + 1; j < viruses.size(); j++) {
+            Vector2 offset = Vector2Subtract(viruses[i].position, viruses[j].position);
+            float distanceBetweenViruses = Vector2Length(offset);
+            float minimumDistance = viruses[i].radius + viruses[j].radius;
+            if(distanceBetweenViruses < minimumDistance) {
+                float overlappingDistance = minimumDistance - distanceBetweenViruses + 1.0f;
+                Vector2 pushDirection = Vector2Normalize(offset);
+                viruses[i].position += Vector2Scale(pushDirection, overlappingDistance/2.0f);
+                viruses[j].position -= Vector2Scale(pushDirection, overlappingDistance/2.0f);
+            }
+        }
+    }
 };
 
 void drawVirus(const Virus& virus) {
