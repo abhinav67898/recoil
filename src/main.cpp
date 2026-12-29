@@ -40,6 +40,7 @@ void runFrame() {
     updatePlayer(player, arena, dt);
     updateBullet(arena, player, bullets, dt);
     updateVirus(arena, player, viruses, dt, spawnTimer, clock);
+    handleBulletHits(viruses, bullets);
     BeginDrawing();
         ClearBackground(BLACK);
         DrawFPS(20, 20);

@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "Bullet.h"
 #include "Arena.h"
+#include "Virus.h"
 
 void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bullets, float dt) {
     if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
@@ -29,4 +30,19 @@ void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bulle
 
 void drawBullet(const Bullet& bullet) {
     DrawCircleV(bullet.position, bullet.radius, BLACK);
+}
+
+void handleBulletHits(std::vector<Virus>& viruses, std::vector<Bullet>& bullets) {
+    for(std::size_t i = 0; i < bullets.size(); i ++) {
+        for(std::size_t j = 0; j < viruses.size(); j++) {
+            if(!viruses[j].alive) { continue; }
+            if(CheckCollisionCircles(bullets[i].position, bullets[i].radius, viruses[j].position, viruses[j].radius)) {
+                viruses[j].alive = false;
+                bullets[i].alive = false;
+                break;
+            }
+        }
+    }
+    bullets.erase(std::remove_if(bullets.begin(), bullets.end(), [](const Bullet& bullet){return !bullet.alive;}), bullets.end());
+    viruses.erase(std::remove_if(viruses.begin(), viruses.end(), [](const Virus& virus){return !virus.alive;}), viruses.end());
 }

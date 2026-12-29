@@ -1,7 +1,9 @@
 #pragma once
 #include <raylib.h>
+#include <vector>
 #include "Player.h"
 #include "Arena.h"
+#include "Virus.h"
 
 struct Bullet {
     Vector2 position;
@@ -12,3 +14,4 @@ struct Bullet {
 
 void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bullets, float dt);
 void drawBullet(const Bullet& bullet);
+void handleBulletHits(std::vector<Virus>& viruses, std::vector<Bullet>& bullets);
