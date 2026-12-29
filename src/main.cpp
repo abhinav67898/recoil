@@ -4,6 +4,7 @@
 #include "Arena.h"
 #include "Player.h"
 #include "Bullet.h"
+#include "Virus.h"
 
 #ifdef __EMSCRIPTEN__
     #include <emscripten.h>
@@ -28,12 +29,17 @@ namespace {
     };
 
     std::vector<Bullet> bullets;
+
+    float spawnTimer = 0.0f;
+    float clock = 0.0f;
+    std::vector<Virus> viruses;
 }
 
 void runFrame() {
     float dt = GetFrameTime();
     updatePlayer(player, arena, dt);
     updateBullet(arena, player, bullets, dt);
+    updateVirus(arena, player, viruses, dt, spawnTimer, clock);
     BeginDrawing();
         ClearBackground(BLACK);
         DrawFPS(20, 20);
@@ -41,6 +47,9 @@ void runFrame() {
         drawPlayer(player);
         for(int i = 0; i < bullets.size(); i++) {
             drawBullet(bullets[i]);
+        }
+        for(int i = 0; i < viruses.size(); i++) {
+            drawVirus(viruses[i]);
         }
     EndDrawing();
 }

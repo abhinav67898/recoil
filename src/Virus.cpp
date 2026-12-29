@@ -1,0 +1,58 @@
+#include <raylib.h>
+#include <raymath.h>
+#include <vector>
+#include <cmath>
+#include "Arena.h"
+#include "Player.h"
+#include "Virus.h"
+
+void spawnVirus(const Arena& arena, std::vector<Virus>& viruses, VirusVariants virusVariant) {
+    Virus virus;
+    switch(virusVariant) {
+        case VirusVariants::SMALL:
+            virus.speed = 300.0f;
+            virus.radius = 5.0f;
+            break;
+        case VirusVariants::NORMAL:
+            virus.speed = 200.0f;
+            virus.radius = 10.0f;
+            break;
+        case VirusVariants::GIANT:
+            virus.speed = 100.0f;
+            virus.radius = 20.0f;
+            break;
+        case VirusVariants::COLLOSAL:
+            virus.speed = 50.0f;
+            virus.radius = 40.0f;
+            break;
+        default:
+            break;
+    }
+    float randAng = GetRandomValue(0, 359) * DEG2RAD; 
+    float posX = arena.center.x + cos(randAng) * (arena.innerRadius - virus.radius);
+    float posY = arena.center.y + sin(randAng) * (arena.innerRadius - virus.radius);
+    virus.position = {posX, posY};
+    viruses.push_back(virus);
+}
+
+void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& viruses, float& dt, float& spawnTimer, float& clock) {
+    clock += dt;
+    spawnTimer += dt;
+    if(spawnTimer > 1.5f) {
+        spawnTimer = 0.0f;
+        spawnVirus(arena, viruses, VirusVariants::NORMAL);
+    }
+    if(clock > 10.0f) {
+        clock = 0.0f;
+        spawnVirus(arena, viruses, VirusVariants::SMALL);
+    }
+
+    for(std::size_t i = 0; i < viruses.size(); i++) {
+        Vector2 direction = Vector2Normalize(Vector2Subtract(player.position, viruses[i].position));
+        viruses[i].position = Vector2Add(viruses[i].position, (direction * viruses[i].speed * dt));
+    }
+};
+
+void drawVirus(const Virus& virus) {
+    DrawCircleV(virus.position, virus.radius, virus.color);
+}
