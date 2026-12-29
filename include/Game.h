@@ -1,0 +1,40 @@
+#pragma once
+#include <raylib.h>
+#include <array>
+#include <vector>
+#include "Arena.h"
+#include "Player.h"
+#include "Bullet.h"
+#include "Virus.h"
+
+enum class GameState {
+    RUNNING,
+    GAME_OVER,
+    PAUSED,
+    MAIN_MENU,
+    SETTINGS,
+    HOW_TO_PLAY
+};
+
+struct Game {
+    GameState gameState = GameState::RUNNING;
+    MenuState menuState = MenuState::MAIN_MENU;
+
+    int WINDOW_WIDTH = 1280;
+    int WINDOW_HEIGHT = 720;
+    int TARGET_FPS = 60;
+
+    Arena arena;
+    Player player;
+
+    std::vector<Bullet> bullets;
+
+    float spawnTimer = 0.0f;
+    float clock = 0.0f;
+    std::vector<Virus> viruses;
+};
+
+void initializeGame(Game& game);
+void updateGame(Game& game, float dt);
+void drawGame(const Game& game);
+bool checkPlayerToVirusCollision(Game& game);
