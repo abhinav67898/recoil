@@ -13,19 +13,19 @@ void initializeGame(Game& game) {
     SetTargetFPS(game.TARGET_FPS);
     
     game.arena = {{640, 360}, 320.0f, Color{255, 228, 225, 255}};
-    game.player = {game.arena.center, 15.0f, 250.0f, RED};
+    game.player = {game.arena.center, 15.0f, 250.0f, RED};  
 }
 
 void updateGame(Game& game, float dt) {
     switch(game.gameState) {
+        case GameState::DEV_DEBUG:
         case GameState::GAME_OVER: {
             if(IsKeyPressed(KEY_R)) {
-                game.gameState = GameState::RUNNING;
-                game.bullets.clear();
-                game.viruses.clear();
-                game.player = {game.arena.center, 15.0f, 250.0f, RED};
-                game.clock = 0.0f;
-                game.spawnTimer = 0.0f;
+                resetGame(game);
+            }
+            if(IsKeyPressed(KEY_M)) {
+                resetGame(game);
+                game.gameState = GameState::MAIN_MENU;
             }
             return;
         }
@@ -67,6 +67,16 @@ void drawGame(Game& game) {
         }
         drawHUD(game);
     EndDrawing();
+}
+
+void resetGame(Game& game) {
+    game.gameState = GameState::RUNNING;
+    game.bullets.clear();
+    game.viruses.clear();
+    game.player = {game.arena.center, 15.0f, 250.0f, RED};
+    game.clock = 0.0f;
+    game.spawnTimer = 0.0f;
+    game.score = 0;
 }
 
 bool checkPlayerToVirusCollision(Game& game) {

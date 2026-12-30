@@ -14,11 +14,12 @@ enum class GameState {
     PAUSED,
     MAIN_MENU,
     SETTINGS,
-    HOW_TO_PLAY
+    HOW_TO_PLAY,
+    DEV_DEBUG
 };
 
 struct Game {
-    GameState gameState = GameState::MAIN_MENU;
+    GameState gameState = GameState::DEV_DEBUG;
 
     int WINDOW_WIDTH = 1280;
     int WINDOW_HEIGHT = 720;
@@ -45,3 +46,4 @@ void initializeGame(Game& game);
 void updateGame(Game& game, float dt);
 void drawGame(Game& game);
 bool checkPlayerToVirusCollision(Game& game);
+void resetGame(Game& game);

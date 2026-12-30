@@ -6,8 +6,14 @@
 
 void drawHUD(Game& game) {
     switch(game.gameState) {
+        case GameState::DEV_DEBUG:
+            drawGameOverHUD(game);
+            return;
         case GameState::MAIN_MENU:
             drawMainMenuHUD(game);
+            return;
+        case GameState::GAME_OVER:
+            drawGameOverHUD(game);
             return;
         default:
             return;
@@ -38,6 +44,13 @@ void drawMainMenuHUD(Game& game) {
     return;
 }
 
+void drawGameOverHUD(Game& game) {
+    DrawRectangle(0, 0, game.WINDOW_WIDTH, game.WINDOW_HEIGHT, Fade(BLACK, 0.6f));
+    DrawText("GAME OVER", (GetScreenWidth() - MeasureText("GAME OVER", 100))/2.0f, 140, 100, Color{238, 75, 43, 255});
+    DrawText("Press R to restart", (GetScreenWidth() - MeasureText("Press R to restart", 40))/2.0f, 300, 40, Color{255, 255, 255, 255});
+    DrawText("Press M to return to Main Menu", (GetScreenWidth() - MeasureText("Press M to return to Main Menu", 40))/2.0f, 360, 40, Color{255, 255, 255, 255});
+}
+
 //HELPER - Draw a button
 // void drawButton(const char* text, Vector2 position, float width, float height, int fontSize, Color backgroundColor, Color textColor, bool hovered, bool pressed) {
 //     //Draw Rectangle 
@@ -51,12 +64,16 @@ void drawButton(const Button& button) {
     const float hoverScale = 1.08f;
     float scale = button.isHovered ? hoverScale : 1.0f;
     float drawWidth = button.width * scale;
-    float drawheight = button.height * scale;
-    DrawRectangle(button.position.x + button.outlineOffset, button.position.y + button.outlineOffset, drawWidth, drawheight, button.strokeColor);
-    DrawRectangle(button.position.x, button.position.y, drawWidth, drawheight, button.backgroundColor);
-    DrawRectangleLinesEx({button.position.x, button.position.y, drawWidth, drawheight}, 8.0f, button.strokeColor);
-    float textX = button.position.x + (drawWidth - MeasureText(button.text, button.fontSize))/2;
-    float textY = button.position.y + (drawheight - button.fontSize)/2.0f;
+    float drawHeight = button.height * scale;
+    float buttonExtraWidth = drawWidth - button.width;
+    float buttonExtraHeight = drawHeight - button.height;
+    float drawPositionX = button.position.x - buttonExtraWidth/2.0f;
+    float drawPositionY = button.position.y - buttonExtraHeight/2.0f;
+    DrawRectangle(drawPositionX + button.outlineOffset, drawPositionY + button.outlineOffset, drawWidth, drawHeight, button.strokeColor);
+    DrawRectangle(drawPositionX, drawPositionY, drawWidth, drawHeight, button.backgroundColor);
+    DrawRectangleLinesEx({drawPositionX, drawPositionY, drawWidth, drawHeight}, 8.0f, button.strokeColor);
+    float textX = drawPositionX + (drawWidth - MeasureText(button.text, button.fontSize))/2;
+    float textY = drawPositionY + (drawHeight - button.fontSize)/2.0f;
     DrawText(button.text, textX, textY, button.fontSize, button.textColor);
 }
 

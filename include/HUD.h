@@ -22,6 +22,7 @@ struct Button {
 
 void drawHUD(Game& game);
 void drawMainMenuHUD(Game& game);
+void drawGameOverHUD(Game& game);
 void drawButton(const Button& button);
 void updateButton(Button& button);
 
