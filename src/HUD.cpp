@@ -69,4 +69,5 @@ void updateButton(Button& button) {
     };
 
     button.isHovered = CheckCollisionPointRec(GetMousePosition(), bounds);
+    button.isPressed = (button.isHovered && IsMouseButtonReleased(MOUSE_BUTTON_LEFT));
 }

@@ -44,6 +44,9 @@ void updateGame(Game& game, float dt) {
             updateButton(game.playButton);
             updateButton(game.settingsButton);
             updateButton(game.howtoPlayButton);
+            if(game.playButton.isPressed) {
+                game.gameState = GameState::RUNNING;
+            }
         }
         default:
             return;
