@@ -34,6 +34,8 @@ int main() {
     }
     #endif
 
+    unloadSFX(game);
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 }

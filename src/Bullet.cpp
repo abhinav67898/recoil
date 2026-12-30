@@ -7,8 +7,9 @@
 #include "Bullet.h"
 #include "Arena.h"
 #include "Virus.h"
+#include "Game.h"
 
-void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bullets, float dt) {
+void updateBullet(Game& game, const Arena& arena, Player& player, std::vector<Bullet>& bullets, float dt) {
     if(IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
         Bullet bullet;
         bullet.position = player.position;
@@ -17,6 +18,8 @@ void updateBullet(const Arena& arena, Player& player, std::vector<Bullet>& bulle
         bullet.alive = true;
         bullet.velocity = velocity;
         bullets.push_back(bullet);
+        PlaySound(game.sfx.shoot);
+        PlaySound(game.sfx.recoil);
         player.recoilVelocity = Vector2Add(player.recoilVelocity, Vector2Scale(direction, -250.0f));
     }
     for(std::size_t i = 0; i < bullets.size(); i++) {
@@ -32,13 +35,14 @@ void drawBullet(const Bullet& bullet) {
     DrawCircleV(bullet.position, bullet.radius, BLACK);
 }
 
-void handleBulletHits(std::vector<Virus>& viruses, std::vector<Bullet>& bullets, int& score) {
+void handleBulletHits(Game& game, std::vector<Virus>& viruses, std::vector<Bullet>& bullets, int& score) {
     for(std::size_t i = 0; i < bullets.size(); i ++) {
         for(std::size_t j = 0; j < viruses.size(); j++) {
             if(!viruses[j].alive) { continue; }
             if(CheckCollisionCircles(bullets[i].position, bullets[i].radius, viruses[j].position, viruses[j].radius)) {
                 viruses[j].alive = false;
                 bullets[i].alive = false;
+                PlaySound(game.sfx.virusDeath);
                 score++;
                 break;
             }
