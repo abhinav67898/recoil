@@ -19,7 +19,7 @@ enum class GameState {
 };
 
 struct Game {
-    GameState gameState = GameState::DEV_DEBUG;
+    GameState gameState = GameState::MAIN_MENU;
 
     int WINDOW_WIDTH = 1280;
     int WINDOW_HEIGHT = 720;
@@ -42,6 +42,7 @@ struct Game {
     Button settingsButton;
 
     Button resumeButton;
+
     Button restartButton;
     Button mainMenuButton;
 };

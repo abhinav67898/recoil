@@ -10,10 +10,14 @@ Game game;
 void runFrame() {
     float dt = GetFrameTime();
     updateAndDrawGame(game, dt);
+    if(IsKeyPressed(KEY_ESCAPE)) {
+        game.gameState = GameState::PAUSED;
+    }
 }
 
 int main() {
     initializeGame(game);
+    SetExitKey(KEY_NULL);
 
     #ifdef __EMSCRIPTEN__
         emscripten_set_main_loop(runFrame, 0, 1);

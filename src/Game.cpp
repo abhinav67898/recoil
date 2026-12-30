@@ -20,7 +20,6 @@ void updateAndDrawGame(Game& game, float dt) {
     BeginDrawing();
         ClearBackground(BLACK);
         switch(game.gameState) {
-            case GameState::DEV_DEBUG:
             case GameState::GAME_OVER: {
                 drawArena(game.arena);
                 drawPlayer(game.player);
@@ -86,7 +85,21 @@ void updateAndDrawGame(Game& game, float dt) {
                     drawVirus(game.viruses[i]);
                 }
                 drawHUD(game);
-                game.gameState = GameState::PAUSED;
+
+                updateButton(game.resumeButton);
+                updateButton(game.restartButton);
+                updateButton(game.mainMenuButton);
+                if(game.resumeButton.isPressed) {
+                    game.gameState = GameState::RUNNING;
+                }
+                if(game.mainMenuButton.isPressed) {
+                    resetGame(game);
+                    game.gameState = GameState::MAIN_MENU;
+                }
+                if(game.restartButton.isPressed) {
+                    resetGame(game);
+                    game.gameState = GameState::RUNNING;
+                }
                 break;
             }
             default:

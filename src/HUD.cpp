@@ -15,6 +15,9 @@ void drawHUD(Game& game) {
         case GameState::GAME_OVER:
             drawGameOverHUD(game);
             return;
+        case GameState::PAUSED:
+            drawPausedMenuHUD(game);
+            return;
         default:
             return;
     }
@@ -60,7 +63,27 @@ void drawGameOverHUD(Game& game) {
     game.mainMenuButton.position = {buttonPositionX, 410};
     game.mainMenuButton.text = "MAIN MENU";
     drawButton(game.mainMenuButton);
+}
 
+void drawPausedMenuHUD(Game& game) {
+    DrawRectangle(0, 0, game.WINDOW_WIDTH, game.WINDOW_HEIGHT, Fade(BLACK, 0.6f));
+
+    float buttonWidth = 400.0f;
+    float buttonHeight = 90.0f;
+    float gap = 40.0f;
+    float buttonPositionX = (GetScreenWidth() - buttonWidth)/2.0f;
+
+    game.resumeButton.position = {buttonPositionX, 165.0f};
+    game.resumeButton.text = "RESUME";
+    drawButton(game.resumeButton);
+
+    game.restartButton.position = {buttonPositionX, 165.0f + buttonHeight + gap};
+    game.restartButton.text = "RESTART";
+    drawButton(game.restartButton);
+
+    game.mainMenuButton.position = {buttonPositionX, 165.0f + (buttonHeight + gap) * 2};
+    game.mainMenuButton.text = "MAIN MENU";
+    drawButton(game.mainMenuButton);
 }
 
 //HELPER - Draw a button
