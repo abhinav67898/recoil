@@ -118,7 +118,7 @@ void resetGame(Game& game) {
     game.player = {game.arena.center, 15.0f, 250.0f, RED};
     game.clock = 0.0f;
     game.spawnTimer = 0.0f;
-    game.highScore = game.score;
+    game.highScore = std::max(game.highScore, game.score);
     game.score = 0;
     game.deathTimer = 0.0f;
 }
