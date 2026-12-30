@@ -6,6 +6,7 @@
 #include "Bullet.h"
 #include "Virus.h"
 #include "Game.h"
+#include "HUD.h"
 
 void initializeGame(Game& game) {
     InitWindow(game.WINDOW_WIDTH, game.WINDOW_HEIGHT, "Recoil");
@@ -39,12 +40,17 @@ void updateGame(Game& game, float dt) {
             handleBulletHits(game.viruses, game.bullets);
             return;
         }
+        case GameState::MAIN_MENU: {
+            updateButton(game.playButton);
+            updateButton(game.settingsButton);
+            updateButton(game.howtoPlayButton);
+        }
         default:
             return;
     }
 }
 
-void drawGame(const Game& game) {
+void drawGame(Game& game) {
     BeginDrawing();
         ClearBackground(BLACK);
         DrawFPS(20,20);
@@ -56,6 +62,7 @@ void drawGame(const Game& game) {
         for(int i = 0; i < game.viruses.size(); i++) {
             drawVirus(game.viruses[i]);
         }
+        drawHUD(game);
     EndDrawing();
 }
 

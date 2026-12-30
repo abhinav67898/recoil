@@ -2,6 +2,18 @@
 
 This Project Follows [Sematic Versioning](https://semver.org/);
 
+## [0.3.0 - Menus and HUDs] - 2026-12-29
+
+### Added:
+
+### Fixes:
+- Code refactoring -> main -> Game + HUD + MENUS
+
+### Known Issues:
+-
+
+---
+
 ## [0.2.0 - First Playable Build] - 2026-12-29
 
 ### Added:

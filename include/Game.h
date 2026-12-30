@@ -6,6 +6,7 @@
 #include "Player.h"
 #include "Bullet.h"
 #include "Virus.h"
+#include "HUD.h"
 
 enum class GameState {
     RUNNING,
@@ -17,8 +18,7 @@ enum class GameState {
 };
 
 struct Game {
-    GameState gameState = GameState::RUNNING;
-    MenuState menuState = MenuState::MAIN_MENU;
+    GameState gameState = GameState::MAIN_MENU;
 
     int WINDOW_WIDTH = 1280;
     int WINDOW_HEIGHT = 720;
@@ -32,9 +32,16 @@ struct Game {
     float spawnTimer = 0.0f;
     float clock = 0.0f;
     std::vector<Virus> viruses;
+
+    int score = 0;
+
+    // std::vector<Button> mainmenuButtons;
+    Button playButton;
+    Button howtoPlayButton;
+    Button settingsButton;
 };
 
 void initializeGame(Game& game);
 void updateGame(Game& game, float dt);
-void drawGame(const Game& game);
+void drawGame(Game& game);
 bool checkPlayerToVirusCollision(Game& game);

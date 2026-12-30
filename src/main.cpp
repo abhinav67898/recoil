@@ -1,10 +1,4 @@
 #include <raylib.h>
-#include <array>
-#include <vector>
-#include "Arena.h"
-#include "Player.h"
-#include "Bullet.h"
-#include "Virus.h"
 #include "Game.h"
 
 #ifdef __EMSCRIPTEN__
