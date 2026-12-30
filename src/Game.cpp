@@ -56,7 +56,7 @@ void updateAndDrawGame(Game& game, float dt) {
 
                 if(checkPlayerToVirusCollision(game)) {
                     game.gameState = GameState::GAME_OVER;
-                    return;
+                    break;
                 }
                 updatePlayer(game.player, game.arena, dt);
                 updateBullet(game.arena, game.player, game.bullets, dt);

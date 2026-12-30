@@ -11,7 +11,11 @@ void runFrame() {
     float dt = GetFrameTime();
     updateAndDrawGame(game, dt);
     if(IsKeyPressed(KEY_ESCAPE)) {
-        game.gameState = GameState::PAUSED;
+        if(game.gameState == GameState::RUNNING) {
+            game.gameState = GameState::PAUSED;
+        } else if(game.gameState == GameState::PAUSED) {
+            game.gameState = GameState::RUNNING;    
+        }
     }
 }
 
