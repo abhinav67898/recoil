@@ -1,6 +1,7 @@
 #include <raylib.h>
 #include <array>
 #include <vector>
+#include <iostream>
 #include "Arena.h"
 #include "Player.h"
 #include "Bullet.h"
@@ -10,7 +11,12 @@
 
 void initializeGame(Game& game) {
     InitWindow(game.WINDOW_WIDTH, game.WINDOW_HEIGHT, "Recoil");
+    InitAudioDevice();
     SetTargetFPS(game.TARGET_FPS);
+    loadAudioEffects(game);
+    if(!validateAudioEffects(game)) {
+        TraceLog(LOG_ERROR, "Some audio effects failed to load!");
+    }
     
     game.arena = {{640, 360}, 320.0f, Color{255, 228, 225, 255}};
     game.player = {game.arena.center, 15.0f, 250.0f, RED};  
@@ -62,9 +68,9 @@ void updateAndDrawGame(Game& game, float dt) {
                     break;
                 }
                 updatePlayer(game.player, game.arena, dt);
-                updateBullet(game.arena, game.player, game.bullets, dt);
+                updateBullet(game, game.arena, game.player, game.bullets, dt);
                 updateVirus(game.arena, game.player, game.viruses, dt, game.spawnTimer, game.clock);
-                handleBulletHits(game.viruses, game.bullets, game.score);   
+                handleBulletHits(game, game.viruses, game.bullets, game.score);   
                 break;
             }
             case GameState::MAIN_MENU: {
@@ -126,8 +132,38 @@ void resetGame(Game& game) {
 bool checkPlayerToVirusCollision(Game& game) {
     for(std::size_t i = 0; i < game.viruses.size(); i++) {
         if(CheckCollisionCircles(game.player.position, game.player.radius, game.viruses[i].position, game.viruses[i].radius)) {
+            PlaySound(game.sfx.playerDie);
             return true;
         }
     }
     return false;
+}
+
+void loadAudioEffects(Game& game) {
+    game.sfx.playerDie = LoadSound("assets/audio/player_die.wav");
+    game.sfx.playerHit = LoadSound("assets/audio/player_hit.wav");
+    game.sfx.playerMove = LoadSound("assets/audio/player_move.wav");
+    game.sfx.recoil = LoadSound("assets/audio/recoil.wav");
+    game.sfx.shoot = LoadSound("assets/audio/shoot.wav");
+    game.sfx.virusDeath = LoadSound("assets/audio/virus_die.wav");
+}
+
+bool validateAudioEffects(Game& game) {
+    return (
+        IsSoundValid(game.sfx.playerDie) &&  
+        IsSoundValid(game.sfx.playerHit) &&  
+        IsSoundValid(game.sfx.playerMove) &&  
+        IsSoundValid(game.sfx.recoil) &&  
+        IsSoundValid(game.sfx.shoot) &&  
+        IsSoundValid(game.sfx.virusDeath) 
+    );
+}
+
+void unloadSFX(Game& game) {
+    UnloadSound(game.sfx.playerDie);
+    UnloadSound(game.sfx.playerHit);
+    UnloadSound(game.sfx.playerMove);
+    UnloadSound(game.sfx.recoil);
+    UnloadSound(game.sfx.shoot);
+    UnloadSound(game.sfx.virusDeath);
 }
