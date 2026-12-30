@@ -13,10 +13,15 @@ void drawHUD(Game& game) {
             drawMainMenuHUD(game);
             return;
         case GameState::GAME_OVER:
-            drawGameOverHUD(game);
+            if(game.deathTimer > 1.0f) {
+                drawGameOverHUD(game);
+            }
             return;
         case GameState::PAUSED:
             drawPausedMenuHUD(game);
+            return;
+        case GameState::RUNNING:
+            drawRunningHUD(game);
             return;
         default:
             return;
@@ -63,6 +68,9 @@ void drawGameOverHUD(Game& game) {
     game.mainMenuButton.position = {buttonPositionX, 410};
     game.mainMenuButton.text = "MAIN MENU";
     drawButton(game.mainMenuButton);
+
+    const char* scoreText = TextFormat("Score: %i", game.score);
+    DrawText(scoreText, (GetScreenWidth() - MeasureText(scoreText, 24))/2.0f, 240, 24, WHITE);
 }
 
 void drawPausedMenuHUD(Game& game) {
@@ -84,6 +92,14 @@ void drawPausedMenuHUD(Game& game) {
     game.mainMenuButton.position = {buttonPositionX, 165.0f + (buttonHeight + gap) * 2};
     game.mainMenuButton.text = "MAIN MENU";
     drawButton(game.mainMenuButton);
+}
+
+void drawRunningHUD(Game& game) {
+    const char* scoreText = TextFormat("Score: %i", game.score);
+    DrawText(scoreText, 20, 20, 24, WHITE);
+
+    const char* highScoreText = TextFormat("Highest Score: %i", game.highScore);
+    DrawText(highScoreText, 20, 52, 24, WHITE);
 }
 
 //HELPER - Draw a button

@@ -32,13 +32,14 @@ void drawBullet(const Bullet& bullet) {
     DrawCircleV(bullet.position, bullet.radius, BLACK);
 }
 
-void handleBulletHits(std::vector<Virus>& viruses, std::vector<Bullet>& bullets) {
+void handleBulletHits(std::vector<Virus>& viruses, std::vector<Bullet>& bullets, int& score) {
     for(std::size_t i = 0; i < bullets.size(); i ++) {
         for(std::size_t j = 0; j < viruses.size(); j++) {
             if(!viruses[j].alive) { continue; }
             if(CheckCollisionCircles(bullets[i].position, bullets[i].radius, viruses[j].position, viruses[j].radius)) {
                 viruses[j].alive = false;
                 bullets[i].alive = false;
+                score++;
                 break;
             }
         }

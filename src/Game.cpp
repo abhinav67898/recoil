@@ -21,26 +21,29 @@ void updateAndDrawGame(Game& game, float dt) {
         ClearBackground(BLACK);
         switch(game.gameState) {
             case GameState::GAME_OVER: {
-                drawArena(game.arena);
-                drawPlayer(game.player);
-                for(int i = 0; i < game.bullets.size(); i++) {
-                    drawBullet(game.bullets[i]);
-                }
-                for(int i = 0; i < game.viruses.size(); i++) {
-                    drawVirus(game.viruses[i]);
-                }
-                drawHUD(game);
-
-                updateButton(game.restartButton);
-                    if(game.restartButton.isPressed) {
-                        resetGame(game);
-                        game.gameState = GameState::RUNNING;
+                game.deathTimer += dt;
+                if(game.deathTimer > 1.0) {
+                    drawArena(game.arena);
+                    drawPlayer(game.player);
+                    for(int i = 0; i < game.bullets.size(); i++) {
+                        drawBullet(game.bullets[i]);
                     }
-                updateButton(game.mainMenuButton);
-                    if(game.mainMenuButton.isPressed) {
-                        resetGame(game);
-                        game.gameState = GameState::MAIN_MENU;
-                    }
+                    for(int i = 0; i < game.viruses.size(); i++) {
+                        drawVirus(game.viruses[i]);
+                    }   
+                    drawHUD(game);
+    
+                    updateButton(game.restartButton);
+                        if(game.restartButton.isPressed) {
+                            resetGame(game);
+                            game.gameState = GameState::RUNNING;
+                        }
+                    updateButton(game.mainMenuButton);
+                        if(game.mainMenuButton.isPressed) {
+                            resetGame(game);
+                            game.gameState = GameState::MAIN_MENU;
+                        }
+                }
                 break;
             }
             case GameState::RUNNING: {
@@ -61,7 +64,7 @@ void updateAndDrawGame(Game& game, float dt) {
                 updatePlayer(game.player, game.arena, dt);
                 updateBullet(game.arena, game.player, game.bullets, dt);
                 updateVirus(game.arena, game.player, game.viruses, dt, game.spawnTimer, game.clock);
-                handleBulletHits(game.viruses, game.bullets);
+                handleBulletHits(game.viruses, game.bullets, game.score);   
                 break;
             }
             case GameState::MAIN_MENU: {
@@ -115,7 +118,9 @@ void resetGame(Game& game) {
     game.player = {game.arena.center, 15.0f, 250.0f, RED};
     game.clock = 0.0f;
     game.spawnTimer = 0.0f;
+    game.highScore = game.score;
     game.score = 0;
+    game.deathTimer = 0.0f;
 }
 
 bool checkPlayerToVirusCollision(Game& game) {

@@ -35,6 +35,7 @@ struct Game {
     std::vector<Virus> viruses;
 
     int score = 0;
+    int highScore = 0;
 
     // std::vector<Button> mainmenuButtons;
     Button playButton;
@@ -45,6 +46,8 @@ struct Game {
 
     Button restartButton;
     Button mainMenuButton;
+
+    float deathTimer = 0;
 };
 
 void initializeGame(Game& game);

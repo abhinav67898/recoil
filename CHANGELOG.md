@@ -5,12 +5,15 @@ This Project Follows [Sematic Versioning](https://semver.org/);
 ## [0.3.0 - Menus and HUDs] - 2026-12-29
 
 ### Added:
+- Main Menu, Pause Menu(ESC), Game over screen with a delay, HUD addition
+- Score HUD, and algorithm
 
 ### Fixes:
 - Code refactoring -> main -> Game + HUD + MENUS
+- Refrence issues
 
 ### Known Issues:
--
+- No settings or how to play
 
 ---
 

@@ -6,9 +6,11 @@
 #endif
 
 Game game;
+int highScore = 0;
 
 void runFrame() {
     float dt = GetFrameTime();
+    highScore = game.highScore;
     updateAndDrawGame(game, dt);
     if(IsKeyPressed(KEY_ESCAPE)) {
         if(game.gameState == GameState::RUNNING) {
