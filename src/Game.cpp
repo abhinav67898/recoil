@@ -16,56 +16,82 @@ void initializeGame(Game& game) {
     game.player = {game.arena.center, 15.0f, 250.0f, RED};  
 }
 
-void updateGame(Game& game, float dt) {
-    switch(game.gameState) {
-        case GameState::DEV_DEBUG:
-        case GameState::GAME_OVER: {
-            if(IsKeyPressed(KEY_R)) {
-                resetGame(game);
-            }
-            if(IsKeyPressed(KEY_M)) {
-                resetGame(game);
-                game.gameState = GameState::MAIN_MENU;
-            }
-            return;
-        }
-        case GameState::RUNNING: {
-            if(checkPlayerToVirusCollision(game)) {
-                game.gameState = GameState::GAME_OVER;
-                return;
-            }
-            updatePlayer(game.player, game.arena, dt);
-            updateBullet(game.arena, game.player, game.bullets, dt);
-            updateVirus(game.arena, game.player, game.viruses, dt, game.spawnTimer, game.clock);
-            handleBulletHits(game.viruses, game.bullets);
-            return;
-        }
-        case GameState::MAIN_MENU: {
-            updateButton(game.playButton);
-            updateButton(game.settingsButton);
-            updateButton(game.howtoPlayButton);
-            if(game.playButton.isPressed) {
-                game.gameState = GameState::RUNNING;
-            }
-        }
-        default:
-            return;
-    }
-}
-
-void drawGame(Game& game) {
+void updateAndDrawGame(Game& game, float dt) {
     BeginDrawing();
         ClearBackground(BLACK);
-        DrawFPS(20,20);
-        drawArena(game.arena);
-        drawPlayer(game.player);
-        for(int i = 0; i < game.bullets.size(); i++) {
-            drawBullet(game.bullets[i]);
+        switch(game.gameState) {
+            case GameState::DEV_DEBUG:
+            case GameState::GAME_OVER: {
+                drawArena(game.arena);
+                drawPlayer(game.player);
+                for(int i = 0; i < game.bullets.size(); i++) {
+                    drawBullet(game.bullets[i]);
+                }
+                for(int i = 0; i < game.viruses.size(); i++) {
+                    drawVirus(game.viruses[i]);
+                }
+                drawHUD(game);
+
+                updateButton(game.restartButton);
+                    if(game.restartButton.isPressed) {
+                        resetGame(game);
+                        game.gameState = GameState::RUNNING;
+                    }
+                updateButton(game.mainMenuButton);
+                    if(game.mainMenuButton.isPressed) {
+                        resetGame(game);
+                        game.gameState = GameState::MAIN_MENU;
+                    }
+                break;
+            }
+            case GameState::RUNNING: {
+                drawArena(game.arena);
+                drawPlayer(game.player);
+                for(int i = 0; i < game.bullets.size(); i++) {
+                    drawBullet(game.bullets[i]);
+                }
+                for(int i = 0; i < game.viruses.size(); i++) {
+                    drawVirus(game.viruses[i]);
+                }
+                drawHUD(game);
+
+                if(checkPlayerToVirusCollision(game)) {
+                    game.gameState = GameState::GAME_OVER;
+                    return;
+                }
+                updatePlayer(game.player, game.arena, dt);
+                updateBullet(game.arena, game.player, game.bullets, dt);
+                updateVirus(game.arena, game.player, game.viruses, dt, game.spawnTimer, game.clock);
+                handleBulletHits(game.viruses, game.bullets);
+                break;
+            }
+            case GameState::MAIN_MENU: {
+                drawHUD(game);
+
+                updateButton(game.playButton);
+                updateButton(game.settingsButton);
+                updateButton(game.howtoPlayButton);
+                if(game.playButton.isPressed) {
+                    game.gameState = GameState::RUNNING;
+                }
+                break;
+            }
+            case GameState::PAUSED: {
+                drawArena(game.arena);
+                drawPlayer(game.player);
+                for(int i = 0; i < game.bullets.size(); i++) {
+                    drawBullet(game.bullets[i]);
+                }
+                for(int i = 0; i < game.viruses.size(); i++) {
+                    drawVirus(game.viruses[i]);
+                }
+                drawHUD(game);
+                game.gameState = GameState::PAUSED;
+                break;
+            }
+            default:
+                break;
         }
-        for(int i = 0; i < game.viruses.size(); i++) {
-            drawVirus(game.viruses[i]);
-        }
-        drawHUD(game);
     EndDrawing();
 }
 

@@ -47,8 +47,20 @@ void drawMainMenuHUD(Game& game) {
 void drawGameOverHUD(Game& game) {
     DrawRectangle(0, 0, game.WINDOW_WIDTH, game.WINDOW_HEIGHT, Fade(BLACK, 0.6f));
     DrawText("GAME OVER", (GetScreenWidth() - MeasureText("GAME OVER", 100))/2.0f, 140, 100, Color{238, 75, 43, 255});
-    DrawText("Press R to restart", (GetScreenWidth() - MeasureText("Press R to restart", 40))/2.0f, 300, 40, Color{255, 255, 255, 255});
-    DrawText("Press M to return to Main Menu", (GetScreenWidth() - MeasureText("Press M to return to Main Menu", 40))/2.0f, 360, 40, Color{255, 255, 255, 255});
+
+    float buttonWidth = 400.0f;
+    float buttonHeight = 90.0f;
+    float gap = 40.0f;
+    float buttonPositionX = (GetScreenWidth() - buttonWidth)/2.0f;
+
+    game.restartButton.position = {buttonPositionX, 280};
+    game.restartButton.text = "RESTART";
+    drawButton(game.restartButton);
+
+    game.mainMenuButton.position = {buttonPositionX, 410};
+    game.mainMenuButton.text = "MAIN MENU";
+    drawButton(game.mainMenuButton);
+
 }
 
 //HELPER - Draw a button

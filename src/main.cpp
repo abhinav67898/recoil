@@ -9,8 +9,7 @@ Game game;
 
 void runFrame() {
     float dt = GetFrameTime();
-    drawGame(game);
-    updateGame(game, dt);
+    updateAndDrawGame(game, dt);
 }
 
 int main() {

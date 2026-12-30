@@ -40,10 +40,13 @@ struct Game {
     Button playButton;
     Button howtoPlayButton;
     Button settingsButton;
+
+    Button resumeButton;
+    Button restartButton;
+    Button mainMenuButton;
 };
 
 void initializeGame(Game& game);
-void updateGame(Game& game, float dt);
-void drawGame(Game& game);
+void updateAndDrawGame(Game& game, float dt);
 bool checkPlayerToVirusCollision(Game& game);
 void resetGame(Game& game);
