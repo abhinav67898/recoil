@@ -18,6 +18,10 @@ struct Virus {
     float speed;
     bool alive = true;
     Color color = {102, 126, 44, 255};  
+
+    VirusVariants type = VirusVariants::NORMAL; 
+    int currentFrame = 0;
+    float frameTimer = 0.0f;
 };
 
 void spawnVirus(const Arena& arena, std::vector<Virus>& viruses, VirusVariants virusVariant);

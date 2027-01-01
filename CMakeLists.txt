@@ -20,7 +20,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(raylib)
 
-add_executable(Recoil src/main.cpp src/Arena.cpp src/Player.cpp src/Bullet.cpp src/Virus.cpp src/HUD.cpp src/Game.cpp)
+add_executable(Recoil src/main.cpp src/Arena.cpp src/Player.cpp src/Bullet.cpp src/Virus.cpp src/HUD.cpp src/Game.cpp src/Textures.cpp)
 target_link_libraries(Recoil PRIVATE raylib)
 target_include_directories(Recoil PRIVATE include/)
 if(EMSCRIPTEN) 

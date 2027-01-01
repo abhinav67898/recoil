@@ -8,9 +8,11 @@
 #include "Virus.h"
 #include "Game.h"
 #include "HUD.h"
+#include "Textures.h"
 
 void initializeGame(Game& game) {
     InitWindow(game.WINDOW_WIDTH, game.WINDOW_HEIGHT, "Recoil");
+    loadAllTextures(texture);
     InitAudioDevice();
     SetTargetFPS(game.TARGET_FPS);
     loadAudioEffects(game);

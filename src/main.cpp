@@ -1,5 +1,6 @@
 #include <raylib.h>
 #include "Game.h"
+#include "Textures.h"
 
 #ifdef __EMSCRIPTEN__
 #include <emscripten.h>
@@ -36,6 +37,7 @@ int main() {
 
     unloadSFX(game);
     CloseAudioDevice();
+    unloadAllTextures(texture);
     CloseWindow();
     return 0;
 }

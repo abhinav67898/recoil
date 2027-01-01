@@ -32,6 +32,7 @@ void spawnVirus(const Arena& arena, std::vector<Virus>& viruses, VirusVariants v
     float posX = arena.center.x + cos(randAng) * (arena.innerRadius - virus.radius);
     float posY = arena.center.y + sin(randAng) * (arena.innerRadius - virus.radius);
     virus.position = {posX, posY};
+    virus.type = virusVariant;
     viruses.push_back(virus);
 }
 
@@ -48,6 +49,16 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
     }
 
     for(std::size_t i = 0; i < viruses.size(); i++) {
+        viruses[i].frameTimer += dt;
+        if(viruses[i].frameTimer > 0.1) {
+            viruses[i].frameTimer = 0.0f;
+            viruses[i].currentFrame++;
+            if(viruses[i].type == VirusVariants::NORMAL) {
+                if(viruses[i].currentFrame == 9) {
+                    viruses[i].currentFrame = 0;
+                }        
+            }   
+        }
         Vector2 direction = Vector2Normalize(Vector2Subtract(player.position, viruses[i].position));
         viruses[i].position = Vector2Add(viruses[i].position, (direction * viruses[i].speed * dt));
     }

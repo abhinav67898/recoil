@@ -2,11 +2,15 @@
 #include <raylib.h>
 #include <array>
 #include <vector>
+#include <cstddef>
 #include "Arena.h"
 #include "Player.h"
 #include "Bullet.h"
 #include "Virus.h"
 #include "HUD.h"
+#include "Textures.h"
+
+Textures texture;
 
 enum class GameState {
     RUNNING,
@@ -60,3 +64,5 @@ void resetGame(Game& game);
 void loadAudioEffects(Game& game);
 bool validateAudioEffects(Game& game);
 void unloadSFX(Game& game);
+
+//Textures
