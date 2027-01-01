@@ -10,8 +10,6 @@
 #include "HUD.h"
 #include "Textures.h"
 
-Textures texture;
-
 enum class GameState {
     RUNNING,
     GAME_OVER,
@@ -53,6 +51,7 @@ struct Game {
     Button mainMenuButton;
     float deathTimer = 0;
     SFX sfx;
+    Textures textures;
 };
 
 void initializeGame(Game& game);

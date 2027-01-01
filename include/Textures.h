@@ -26,7 +26,7 @@ void loadTextures(std::array<Texture2D, N>& textureArray, const char* folderPath
         if(IsTextureValid(textureToLoad)) {
             textureArray[i] = textureToLoad;
         } else {
-            TraceLog(LOG_WARNING, "Textures Failed to load");
+            TraceLog(LOG_WARNING, "Textures Failed to load: %s", filePath);
         }
     }
 }

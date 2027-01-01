@@ -37,7 +37,7 @@ int main() {
 
     unloadSFX(game);
     CloseAudioDevice();
-    unloadAllTextures(texture);
+    unloadAllTextures(game.textures);
     CloseWindow();
     return 0;
 }

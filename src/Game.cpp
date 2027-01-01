@@ -12,7 +12,7 @@
 
 void initializeGame(Game& game) {
     InitWindow(game.WINDOW_WIDTH, game.WINDOW_HEIGHT, "Recoil");
-    loadAllTextures(texture);
+    loadAllTextures(game.textures);
     InitAudioDevice();
     SetTargetFPS(game.TARGET_FPS);
     loadAudioEffects(game);
@@ -37,7 +37,7 @@ void updateAndDrawGame(Game& game, float dt) {
                         drawBullet(game.bullets[i]);
                     }
                     for(int i = 0; i < game.viruses.size(); i++) {
-                        drawVirus(game.viruses[i]);
+                        drawVirus(game.viruses[i], game.textures);
                     }   
                     drawHUD(game);
     
@@ -61,7 +61,7 @@ void updateAndDrawGame(Game& game, float dt) {
                     drawBullet(game.bullets[i]);
                 }
                 for(int i = 0; i < game.viruses.size(); i++) {
-                    drawVirus(game.viruses[i]);
+                    drawVirus(game.viruses[i], game.textures);
                 }
                 drawHUD(game);
 
@@ -93,7 +93,7 @@ void updateAndDrawGame(Game& game, float dt) {
                     drawBullet(game.bullets[i]);
                 }
                 for(int i = 0; i < game.viruses.size(); i++) {
-                    drawVirus(game.viruses[i]);
+                    drawVirus(game.viruses[i], game.textures);
                 }
                 drawHUD(game);
 

@@ -4,6 +4,7 @@
 #include <vector>
 #include "Arena.h"
 #include "Player.h"
+#include "Textures.h"
 
 enum class VirusVariants {
     SMALL,
@@ -26,4 +27,4 @@ struct Virus {
 
 void spawnVirus(const Arena& arena, std::vector<Virus>& viruses, VirusVariants virusVariant);
 void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& viruses, float& dt, float& spawnTimer, float& clock);
-void drawVirus(const Virus& virus);
+void drawVirus(const Virus& virus, const Textures& textures);

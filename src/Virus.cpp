@@ -5,6 +5,7 @@
 #include "Arena.h"
 #include "Player.h"
 #include "Virus.h"
+#include "Textures.h"
 
 void spawnVirus(const Arena& arena, std::vector<Virus>& viruses, VirusVariants virusVariant) {
     Virus virus;
@@ -49,14 +50,14 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
     }
 
     for(std::size_t i = 0; i < viruses.size(); i++) {
-        viruses[i].frameTimer += dt;
-        if(viruses[i].frameTimer > 0.1) {
-            viruses[i].frameTimer = 0.0f;
-            viruses[i].currentFrame++;
-            if(viruses[i].type == VirusVariants::NORMAL) {
-                if(viruses[i].currentFrame == 9) {
-                    viruses[i].currentFrame = 0;
-                }        
+        if(viruses[i].type == VirusVariants::NORMAL) {
+            viruses[i].frameTimer += dt;
+            if(viruses[i].frameTimer > 0.005) {
+                viruses[i].frameTimer = 0.0f;
+                viruses[i].currentFrame++;
+                    if(viruses[i].currentFrame == 9) {
+                        viruses[i].currentFrame = 0;
+                    }        
             }   
         }
         Vector2 direction = Vector2Normalize(Vector2Subtract(player.position, viruses[i].position));
@@ -77,6 +78,14 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
     }
 };
 
-void drawVirus(const Virus& virus) {
-    DrawCircleV(virus.position, virus.radius, virus.color);
+void drawVirus(const Virus& virus, const Textures& textures) {
+    if(virus.type == VirusVariants::NORMAL) {
+        float virusSize = virus.radius * 3;
+        Rectangle srcRect = {0, 0, textures.virusNormalBase[0].width, textures.virusNormalBase[0].height};
+        Rectangle destRec = {virus.position.x, virus.position.y, virusSize, virusSize};
+        DrawTexturePro(textures.virusNormalBase[virus.currentFrame], srcRect, destRec, {(virusSize)/2.0f, (virusSize)/2.0f}, 0.0f, WHITE);
+        DrawCircleLines(virus.position.x, virus.position.y, virus.radius, RED);
+    } else {
+        DrawCircleV(virus.position, virus.radius, virus.color);
+    }
 }
