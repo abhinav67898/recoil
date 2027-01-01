@@ -50,16 +50,30 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
     }
 
     for(std::size_t i = 0; i < viruses.size(); i++) {
-        if(viruses[i].type == VirusVariants::NORMAL) {
-            viruses[i].frameTimer += dt;
-            if(viruses[i].frameTimer > 0.005) {
-                viruses[i].frameTimer = 0.0f;
-                viruses[i].currentFrame++;
-                    if(viruses[i].currentFrame == 9) {
-                        viruses[i].currentFrame = 0;
-                    }        
-            }   
+        viruses[i].frameTimer += dt;
+        int totalFrames = 0;
+        switch(viruses[i].type) {
+            case VirusVariants::SMALL: {
+                totalFrames = 4;
+                break;
+            }
+            case VirusVariants::NORMAL: {
+                totalFrames = 9;
+                break;
+            }
+            case VirusVariants::GIANT: {
+                totalFrames = 8;
+                break;
+            }
         }
+        if(viruses[i].frameTimer > 0.05) {
+            viruses[i].frameTimer = 0.0f;
+            viruses[i].currentFrame++;
+            if(viruses[i].currentFrame == totalFrames) {
+                viruses[i].currentFrame = 0;
+            }
+        }
+
         Vector2 direction = Vector2Normalize(Vector2Subtract(player.position, viruses[i].position));
         viruses[i].position = Vector2Add(viruses[i].position, (direction * viruses[i].speed * dt));
     }
@@ -79,12 +93,31 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
 };
 
 void drawVirus(const Virus& virus, const Textures& textures) {
-    if(virus.type == VirusVariants::NORMAL) {
+    const Texture2D* texture = nullptr;
+    float textureWidth = 0.0f;
+    float textureHeight = 0.0f;
+    switch(virus.type) {
+        case VirusVariants::SMALL: {
+            texture = &textures.virusSmallBase[virus.currentFrame];
+            break;
+        }
+        case VirusVariants::NORMAL: {
+            texture = &textures.virusNormalBase[virus.currentFrame];
+            break;
+        }
+        case VirusVariants::GIANT: {
+            texture = &textures.virusGiantBase[virus.currentFrame];
+            break;
+        }
+    }
+    if(texture != nullptr) {
+        textureWidth = texture->width;
+        textureHeight = texture->height;
         float virusSize = virus.radius * 3;
-        Rectangle srcRect = {0, 0, textures.virusNormalBase[0].width, textures.virusNormalBase[0].height};
-        Rectangle destRec = {virus.position.x, virus.position.y, virusSize, virusSize};
-        DrawTexturePro(textures.virusNormalBase[virus.currentFrame], srcRect, destRec, {(virusSize)/2.0f, (virusSize)/2.0f}, 0.0f, WHITE);
-        DrawCircleLines(virus.position.x, virus.position.y, virus.radius, RED);
+        Rectangle srcRect = {0, 0, textureWidth, textureHeight};
+        Rectangle destRec = {virus.position.x, virus.position.y,virusSize, virusSize};
+        DrawTexturePro(*texture, srcRect, destRec, {(virusSize)/2.0f,(virusSize)/2.0f}, 0.0f, WHITE);
+        // DrawCircleLines(virus.position.x, virus.position.y, virus.radius, RED);
     } else {
         DrawCircleV(virus.position, virus.radius, virus.color);
     }
