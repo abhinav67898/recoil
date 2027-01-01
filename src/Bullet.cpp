@@ -38,9 +38,12 @@ void drawBullet(const Bullet& bullet) {
 void handleBulletHits(Game& game, std::vector<Virus>& viruses, std::vector<Bullet>& bullets, int& score) {
     for(std::size_t i = 0; i < bullets.size(); i ++) {
         for(std::size_t j = 0; j < viruses.size(); j++) {
-            if(!viruses[j].alive) { continue; }
+            if(viruses[j].virusState != VirusState::ALIVE) { continue; }
             if(CheckCollisionCircles(bullets[i].position, bullets[i].radius, viruses[j].position, viruses[j].radius)) {
-                viruses[j].alive = false;
+                viruses[j].virusState = VirusState::DYING;
+                    viruses[j].currentFrame = 0;
+                    viruses[j].frameTimer = 0.0f;
+                    viruses[j].virusStateTimer = 0.0f;
                 bullets[i].alive = false;
                 PlaySound(game.sfx.virusDeath);
                 score++;
@@ -49,5 +52,5 @@ void handleBulletHits(Game& game, std::vector<Virus>& viruses, std::vector<Bulle
         }
     }
     bullets.erase(std::remove_if(bullets.begin(), bullets.end(), [](const Bullet& bullet){return !bullet.alive;}), bullets.end());
-    viruses.erase(std::remove_if(viruses.begin(), viruses.end(), [](const Virus& virus){return !virus.alive;}), viruses.end());
+    viruses.erase(std::remove_if(viruses.begin(), viruses.end(), [](const Virus& virus){return (virus.virusState == VirusState::DEAD);}), viruses.end());
 }

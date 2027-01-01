@@ -133,6 +133,7 @@ void resetGame(Game& game) {
 
 bool checkPlayerToVirusCollision(Game& game) {
     for(std::size_t i = 0; i < game.viruses.size(); i++) {
+        if(game.viruses[i].virusState != VirusState::ALIVE) {continue;}
         if(CheckCollisionCircles(game.player.position, game.player.radius, game.viruses[i].position, game.viruses[i].radius)) {
             PlaySound(game.sfx.playerDie);
             return true;

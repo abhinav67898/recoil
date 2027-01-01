@@ -13,11 +13,20 @@ enum class VirusVariants {
     COLLOSAL
 };
 
+enum class VirusState {
+    ALIVE,
+    DYING,
+    LINGERING,
+    FADING,
+    DEAD
+};
+
 struct Virus {
     Vector2 position;
     float radius;
     float speed;
-    bool alive = true;
+    VirusState virusState = VirusState::ALIVE;
+    float virusStateTimer = 0.0f;
     Color color = {102, 126, 44, 255};  
 
     VirusVariants type = VirusVariants::NORMAL; 

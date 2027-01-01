@@ -40,7 +40,7 @@ void spawnVirus(const Arena& arena, std::vector<Virus>& viruses, VirusVariants v
 void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& viruses, float& dt, float& spawnTimer, float& clock) {
     clock += dt;
     spawnTimer += dt;
-    if(spawnTimer > 1.5f) {
+    if(spawnTimer > 1.0f) {
         spawnTimer = 0.0f;
         spawnVirus(arena, viruses, VirusVariants::NORMAL);
     }
@@ -50,35 +50,92 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
     }
 
     for(std::size_t i = 0; i < viruses.size(); i++) {
-        viruses[i].frameTimer += dt;
-        int totalFrames = 0;
-        switch(viruses[i].type) {
-            case VirusVariants::SMALL: {
-                totalFrames = 4;
+        switch(viruses[i].virusState) {
+            case VirusState::ALIVE: {
+                int totalFrames = 0;
+                viruses[i].frameTimer += dt;
+                switch(viruses[i].type) {
+                    case VirusVariants::SMALL: {
+                        totalFrames = 4;
+                        break;
+                    }
+                    case VirusVariants::NORMAL: {
+                        totalFrames = 9;
+                        break;
+                    }
+                    case VirusVariants::GIANT: {
+                        totalFrames = 8;
+                        break;
+                    }
+                }
+                if(viruses[i].frameTimer > 0.05) {
+                    viruses[i].frameTimer = 0.0f;
+                    viruses[i].currentFrame++;
+                    if(viruses[i].currentFrame == totalFrames) {
+                        viruses[i].currentFrame = 0;
+                    }
+                }
+        
+                Vector2 direction = Vector2Normalize(Vector2Subtract(player.position, viruses[i].position));
+                viruses[i].position = Vector2Add(viruses[i].position, (direction * viruses[i].speed * dt));
                 break;
             }
-            case VirusVariants::NORMAL: {
-                totalFrames = 9;
+            case VirusState::DYING: {
+                int deathFrames = 0;
+                switch(viruses[i].type) {
+                    case VirusVariants::SMALL: {
+                        deathFrames = 3;
+                        break;
+                    }
+                    case VirusVariants::NORMAL: {
+                        deathFrames = 4;
+                        break;
+                    }
+                    case VirusVariants::GIANT: {
+                        deathFrames = 3;
+                        break;
+                    }
+                }
+                viruses[i].frameTimer += dt;
+                if(viruses[i].frameTimer > 0.05f) {
+                    viruses[i].frameTimer = 0.0f;
+                    if(viruses[i].currentFrame != deathFrames - 1) {
+                        viruses[i].currentFrame++;
+                    } else {
+                        viruses[i].virusState = VirusState::LINGERING;
+                        viruses[i].virusStateTimer = 0.0f;
+                    }
+                }
                 break;
             }
-            case VirusVariants::GIANT: {
-                totalFrames = 8;
+            case VirusState::LINGERING: {
+                viruses[i].virusStateTimer += dt;
+                if(viruses[i].virusStateTimer > 1.0f) {
+                    viruses[i].virusState = VirusState::FADING;
+                    viruses[i].virusStateTimer  = 0.0f;
+                }
+                break;
+            }
+            case VirusState::FADING: {
+                viruses[i].virusStateTimer += dt;
+                if(viruses[i].virusStateTimer > 0.5f) {
+                    viruses[i].virusState = VirusState::DEAD;
+                    viruses[i].virusStateTimer  = 0.0f;
+                }
                 break;
             }
         }
-        if(viruses[i].frameTimer > 0.05) {
-            viruses[i].frameTimer = 0.0f;
-            viruses[i].currentFrame++;
-            if(viruses[i].currentFrame == totalFrames) {
-                viruses[i].currentFrame = 0;
-            }
-        }
-
-        Vector2 direction = Vector2Normalize(Vector2Subtract(player.position, viruses[i].position));
-        viruses[i].position = Vector2Add(viruses[i].position, (direction * viruses[i].speed * dt));
     }
+
+    //collision stuff
     for(std::size_t i = 0; i < viruses.size(); i++) {
+        if(viruses[i].virusState != VirusState::ALIVE){
+            continue;
+        }
         for(std::size_t j = i + 1; j < viruses.size(); j++) {
+            if(viruses[j].virusState != VirusState::ALIVE){
+                continue;
+            }
             Vector2 offset = Vector2Subtract(viruses[i].position, viruses[j].position);
             float distanceBetweenViruses = Vector2Length(offset);
             float minimumDistance = viruses[i].radius + viruses[j].radius;
@@ -94,31 +151,35 @@ void updateVirus(const Arena& arena, const Player& player, std::vector<Virus>& v
 
 void drawVirus(const Virus& virus, const Textures& textures) {
     const Texture2D* texture = nullptr;
-    float textureWidth = 0.0f;
-    float textureHeight = 0.0f;
+    bool isAlive = virus.virusState == VirusState::ALIVE;
+    int frame = virus.currentFrame;
+
     switch(virus.type) {
-        case VirusVariants::SMALL: {
-            texture = &textures.virusSmallBase[virus.currentFrame];
+        case VirusVariants::SMALL:
+            texture = isAlive ? &textures.virusSmallBase[frame] : &textures.virusSmallDeath[frame];
             break;
-        }
-        case VirusVariants::NORMAL: {
-            texture = &textures.virusNormalBase[virus.currentFrame];
+        case VirusVariants::NORMAL:
+            texture = isAlive ? &textures.virusNormalBase[frame] : &textures.virusNormalDeath[frame];
             break;
-        }
-        case VirusVariants::GIANT: {
-            texture = &textures.virusGiantBase[virus.currentFrame];
+        case VirusVariants::GIANT:
+            texture = isAlive ? &textures.virusGiantBase[frame] : &textures.virusGiantDeath[frame];
             break;
-        }
+        default:
+            break;
     }
-    if(texture != nullptr) {
-        textureWidth = texture->width;
-        textureHeight = texture->height;
-        float virusSize = virus.radius * 3;
-        Rectangle srcRect = {0, 0, textureWidth, textureHeight};
-        Rectangle destRec = {virus.position.x, virus.position.y,virusSize, virusSize};
-        DrawTexturePro(*texture, srcRect, destRec, {(virusSize)/2.0f,(virusSize)/2.0f}, 0.0f, WHITE);
-        // DrawCircleLines(virus.position.x, virus.position.y, virus.radius, RED);
-    } else {
+
+    if(texture == nullptr) {
         DrawCircleV(virus.position, virus.radius, virus.color);
+        return;
     }
+
+    Color tint = WHITE;
+    if(virus.virusState == VirusState::FADING) {
+        tint = Fade(WHITE, 1.0f - virus.virusStateTimer / 0.5f);
+    }
+
+    float size = virus.radius * 3;
+    Rectangle source = {0, 0, static_cast<float>(texture->width), static_cast<float>(texture->height)};
+    Rectangle dest = {virus.position.x, virus.position.y, size, size};
+    DrawTexturePro(*texture, source, dest, {size / 2.0f, size / 2.0f}, 0.0f, tint);
 }
